@@ -1,0 +1,50 @@
+
+# Create department groups
+groupadd hr
+groupadd developers
+groupadd finance
+groupadd testing
+
+# Create employee users
+useradd rahul
+useradd priya
+useradd arun
+useradd rohit
+useradd amit
+useradd sneha
+
+# Add users to departments
+usermod -aG hr rahul
+usermod -aG hr priya
+usermod -aG developers arun
+usermod -aG developers rohit
+usermod -aG finance amit
+usermod -aG finance sneha
+
+# Create administrators
+useradd admin1
+usermod -aG wheel admin1
+
+# Lock and unlock an account
+usermod -L rahul
+passwd -S rahul
+usermod -U rahul
+
+# Delete a user
+userdel rohit
+
+# Create test users and group
+useradd testuser1
+useradd testuser2
+usermod -aG testing testuser1
+usermod -aG testing testuser2
+
+# Create test administrator
+useradd testadmin
+usermod -aG wheel testadmin
+
+# Verify users and groups
+id testuser1
+id testuser2
+id testadmin
+getent group testing
